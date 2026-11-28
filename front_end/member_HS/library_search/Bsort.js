@@ -1,10 +1,10 @@
 async function loadEntries(){
 
-    const responce = await fetch("https://api.dfg-h.com/api/b_Table");
+    const responce = await fetch('https://api.dfg-h.com/api/b_Table');
 
     const data = await responce.json();
 
-    const table = Document.getElemtntById("B_table")
+    const table = document.getElemtntById("B_table");
 
    for(let i = 0; i <data.length; i++){
 
@@ -19,9 +19,9 @@ async function loadEntries(){
 
     button.textContent = "loan"
 
-    const count = await count_l(data[i][0])
-
     button.onclick = async () => {
+
+        const count = await count_l(data[i][0])
 
         //count(B_ID) <= b.Copies then loan
 
