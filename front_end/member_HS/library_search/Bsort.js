@@ -4,7 +4,7 @@ async function loadEntries(){
 
     const data = await responce.json();
 
-    const table = document.getElemtntById("B_table");
+    const table = document.getElementById("B_table");
 
    for(let i = 0; i <data.length; i++){
 
