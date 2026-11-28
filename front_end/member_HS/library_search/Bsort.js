@@ -1,0 +1,61 @@
+async function loadEntries(){
+
+    const responce = await fetch("https://api.dfg-h.com/api/b_Table");
+
+    const data = await responce.json();
+
+    const table = Document.getElemtntById("B_table")
+
+   for(let i = 0; i <data.length; i++){
+
+    const row = table.insertRow();
+
+    row.insertCell().textContent = data[i][0];
+    row.insertCell().textContent = data[i][1];
+    row.insertCell().textContent = data[i][2];
+    row.insertCell().textContent = data[i][3];
+
+    const button = document.createElement("button");
+
+    button.textContent = "loan"
+
+    const count = await count_l(data[i][0])
+
+    button.onclick = async () => {
+
+        //count(B_ID) <= b.Copies then loan
+
+        if(count < data[i][3]){
+
+            window.location.href = "/admin/loan.html";
+
+        }else{
+
+            window.location.href = "/admin/waitlist.html";
+
+        }
+
+    }
+
+    row.insertCell().appendChild(button);
+
+   }
+
+
+}
+
+loadEntries();
+
+async function count_l(id){
+
+    const responce = await fetch(`https://api.dfg-h.com/api/l_table/${id}`);
+
+    if(!responce.ok){
+
+        throw new Error("Failed to retireeve loan count")
+
+    }
+
+    return await responce.json();
+
+}
