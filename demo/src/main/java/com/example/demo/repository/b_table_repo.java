@@ -13,7 +13,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface b_table_repo extends JpaRepository<b_table, Integer>{
     
-@Query("select b.ID, b.Title, b.Genre, b.Copies from book b ")
+@Query("select b.ID, b.Title, b.Genre, b.Copies from b_table b ")
 List<Object[]> findAllNames();
 
 }

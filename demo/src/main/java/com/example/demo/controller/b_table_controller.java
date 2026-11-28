@@ -23,7 +23,7 @@ public b_table_controller(b_table_repo repo){
     @GetMapping
     public List<Object[]>getBooks(){
 
-return repo.findAllNames();
+        return repo.findAllNames();
 
     }
 
