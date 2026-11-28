@@ -18,8 +18,8 @@ public l_table_controller(l_table_count repo){
 
 }
 
-    @GetMapping 
-    public long countLoans(@PathVariable int id){
+    @GetMapping("/{id}") 
+    public long countLoans(@PathVariable("id") int id){
 
         return repo.countLoans(id);
 
