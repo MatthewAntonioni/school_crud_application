@@ -1,19 +1,56 @@
-<html> 
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<h1>adding book form page</h1>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suggest a book</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            max-width: 400px;
+        }
+
+        input, select, button {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 12px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .error {
+            color: #b00;
+        }
+    </style>
 </head>
 <body>
 
-<h2>this page is a form in which you will be prompted to insert a book name its genre once those fields have been filled out and 
-    the request sent off it will be sent to the approval section that staff can access
+<h1>adding book form page</h1>
 
-    once recieved they will recieved a confermation message and be moved back to the home screen to prevent spamming and clogging up 
-    the system
-</h2>
+<p><a href="../index.html">Back to home</a></p>
+
+<p>Can't find a book in the library? Suggest it and staff will look at it.</p>
+
+<!-- book name + genre, then it goes to the staff approval page -->
+<form id="suggestForm">
+    <label>Book title <input id="title" required></label>
+    <label>Genre
+        <select id="genre" required>
+            <option value="">pick a genre</option>
+        </select>
+    </label>
+    <button type="submit">Send suggestion</button>
+</form>
+
+<p id="message"></p>
+
+<script src="Bform.js"></script>
 
 </body>
-
-
-
 </html>
