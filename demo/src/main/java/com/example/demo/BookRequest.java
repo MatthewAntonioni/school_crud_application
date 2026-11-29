@@ -12,13 +12,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-// book suggestions: members suggest books, staff approve or deny them
-//   GET  /api/requests               all suggestions waiting
-//   POST /api/requests               member suggests a book
-//   POST /api/requests/{id}/approve  staff approve (book gets added)
-//   POST /api/requests/{id}/deny     staff deny (suggestion gets deleted)
-//   GET  /api/publishers             list for the publisher dropdown
-//   GET  /api/genres                 list for the genre dropdown
 @RestController
 @RequestMapping("/api")
 public class BookRequest {
