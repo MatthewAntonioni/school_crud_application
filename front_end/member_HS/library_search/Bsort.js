@@ -27,11 +27,11 @@ async function loadEntries(){
 
         if(count < data[i][3]){
 
-            window.location.href = `../loan/index.html?id=${data[i][0]}&Title=${encodeURIComponet(data[i][1])}`;
+            window.location.href = `../loan/index.html?id=${data[i][0]}&Title=${encodeURIComponent(data[i][1])}`;
 
         }else{
 
-            window.location.href = `../waitlist/index.html?id=${data[i][0]}&Title=${encodeURIComponet(data[i][1])}`;
+            window.location.href = `../waitlist/index.html?id=${data[i][0]}&Title=${encodeURIComponent(data[i][1])}`;
 
         }
 
