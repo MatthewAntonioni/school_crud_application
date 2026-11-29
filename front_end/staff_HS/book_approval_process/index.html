@@ -1,21 +1,92 @@
-<hmtl>  
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book suggestion approval</title>
+    <style>
+        /* keeping it simple */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
 
-<h1> book suggestion approval</h1>
+        table {
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
 
+        th, td {
+            border: 1px solid #999;
+            padding: 6px 10px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        select, input {
+            padding: 4px;
+        }
+
+        input[type=number] {
+            width: 55px;
+        }
+
+        .approve {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        .deny {
+            background: #c62828;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #b00;
+        }
+
+        .ok {
+            color: #070;
+        }
+    </style>
 </head>
 <body>
 
-<h2> here youll be able to view the books that have been suggested youll only need to approvve them once if the Book
-    already exists in the database itll be approved immidently 
+<h1>book suggestion approval</h1>
 
-    youll also be able to see who suggests the book that way if theres someone who submitted like 1000 of the same book you can delete theres
-    account and threfore all there suggestions 
+<p><a href="../index.html">Back to staff home</a></p>
 
-    there will be a red or green button red for deny and the request gets deleted green for accept itll generate the book a book Id
-    and put it in the database then delete the request
-</h2>
+<p id="message"></p>
+
+<!-- suggestions by a membeer get put in here by addBook.js -->
+<table id="requests">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th>Suggested by</th>
+        <th>Date</th>
+        <th>Publisher</th>
+        <th>Copies</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<p id="empty" hidden>No suggestions right now.</p>
+
+<script src="addBook.js"></script>
 
 </body>
-</hmtl>
+</html>
