@@ -2,7 +2,7 @@ function getLoan(){
 
     const params = new URLSearchParams(window.location.search);
     
-    const id = params.get("id");
+    const bookID = params.get("id");
 
     const title = params.get("Title");
 
@@ -16,7 +16,9 @@ function getLoan(){
 
         try{
 
-            const response = await fetch(`https://api.dfg-h.com/api/ltable/create?bookID=${bookID}&memberID=${memberID}`,{
+            console.log(`bookID: ${bookID}, memberID: ${memberID}`);
+
+            const response = await fetch(`https://api.dfg-h.com/api/l_table/create?bookID=${bookID}&memberID=${memberID}`,{
 
                 method: "POST"
 
