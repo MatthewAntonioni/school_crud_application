@@ -18,12 +18,30 @@ public l_table_controller(l_table_count repo){
 
 }
 
-    @GetMapping("/{id}") 
+    @GetMapping("/{id}") //done when recieves a post request from requester
     public long countLoans(@PathVariable("id") int id){
 
         return repo.countLoans(id);
 
     }
 
+@PostMapping("/create") //done when recieves a post request from requester
+public ResponseEntity<Void> createLoan(
+
+@RequestParam("bookID") int bookID, //grabs "bookID" and "memberID" from the requester
+@RequestParam("memberID") int memberID
+
+){
+
+    int inserted = repo.createLoan(bookID, memberID); //this actually calls creatloan and inserts the data into the database
+
+    if(inserted == 0){
+
+        return ResponseEntity.badRequest().build(); //if dosent work
+
+    }
+
+    return ResponseEntity.ok().build(); //if works
+}
 
 }
