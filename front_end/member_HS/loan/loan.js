@@ -46,4 +46,4 @@ function getLoan(){
 
 }
 
-getloan();
+getLoan();
