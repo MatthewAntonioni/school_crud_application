@@ -10,7 +10,7 @@ function addWaitlist() {
 
     document.getElementById("bookTitle").textContent = title;
 
-    docuemnt.getElementById("confrim").onclick() = async () => {
+    docuemnt.getElementById("confirm").onclick() = async () => {
 
         try{
 
