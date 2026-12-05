@@ -17,7 +17,7 @@ long countLoans(@Param("id") int id); //the reaosn where using long and not List
 
 @Modifying 
 @Transactional 
-@Query(value = "Insert into loan" + "(B_ID, M_ID, Date_loaned, Due_date)" + "Values (:bookId, :memberID, CURDATE()," + "date_add(CURDATE(), internal 3 day))", nativeQuery = true)
+@Query(value = "Insert into loan" + "(B_ID, M_ID, Date_loaned, Due_date)" + "Values (:bookID, :memberID, CURDATE()," + "date_add(CURDATE(), internal 3 day))", nativeQuery = true)
 int createLoan(@Param("bookID") int bookID, @Param("memberID") int memberID);
 
 }
