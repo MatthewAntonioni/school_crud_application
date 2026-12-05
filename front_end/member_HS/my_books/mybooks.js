@@ -6,7 +6,7 @@ if (!user || user.role !== "member") {
     location.href = "../../login/index.html";
 }
 
-// red for errors, green if
+// red for errors, green if ok = true
 function message(text, ok) {
     const m = document.getElementById("message");
     m.textContent = text;
@@ -63,7 +63,7 @@ async function loadLoans() {
     showOrEmpty("past", "pastEmpty", past.length);
 }
 
-// my waitlist, with a cancel button on the ones still waiting
+// books im waiting for
 async function loadWaitlist() {
     const res = await fetch(API + "/api/mybooks/" + user.id + "/waitlist");
     if (!res.ok) throw new Error("Couldn't load your waitlist");
@@ -74,28 +74,7 @@ async function loadWaitlist() {
     for (const r of list) {
         const row = body.insertRow();
         row.insertCell().textContent = r.title;
-        row.insertCell().textContent = r.status;
-
-        const cell = row.insertCell();
-        if (r.status === "pending" || r.status === "approved") {
-            const b = document.createElement("button");
-            b.textContent = "Cancel";
-            b.onclick = async () => {
-                if (!confirm("Stop waiting for \"" + r.title + "\"?")) return;
-                try {
-                    const res = await fetch(API + "/api/mybooks/" + user.id + "/waitlist/" + r.id + "/cancel", {
-                        method: "POST"
-                    });
-                    const answer = await res.json();
-                    if (!res.ok) throw new Error(answer.error || "Something went wrong");
-                    message(answer.message, true);
-                    loadWaitlist();
-                } catch (err) {
-                    message(err.message);
-                }
-            };
-            cell.appendChild(b);
-        }
+        row.insertCell().textContent = r.dateReserved;
     }
     showOrEmpty("reservations", "resEmpty", list.length);
 }
