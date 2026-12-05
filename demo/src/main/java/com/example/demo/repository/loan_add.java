@@ -20,3 +20,4 @@ public interface loan_add extends JpaRepository<l_table, Integer> {
                 , @Param("memberID") int memberID);
     
 }
+//made this class for no reason apparently already made this method gonna keep it though cause im lazy or could use it later

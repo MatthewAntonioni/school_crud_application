@@ -10,5 +10,34 @@ function addWaitlist() {
 
     document.getElementById("bookTitle").textContent = title;
 
+    docuemnt.getElementById("confrim").onclick() = async () => {
+
+        try{
+
+            const response = await fetch(`https://api.dfg-h.com/api/w_table_controller?bookID=${bookID}&memberID=${memberID}`,{
+
+            method: "POST"
+
+            }
+
+        );
+
+        if(response.ok()){
+
+            alert("added to waitlist succusess");
+
+        }else{
+
+            alert("failed to add to waitlist");
+
+        }
+
+        }  catch(error){
+
+            alert("failed to connect to server");
+
+        }
+
+    } 
 
 }
