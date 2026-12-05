@@ -14,7 +14,6 @@ private int ID;
 
 private int B_ID;
 private int M_ID;
-private int S_ID;
 private LocalDate Date_loaned;
 private LocalDate Due_date;
 private LocalDate Date_returned;
