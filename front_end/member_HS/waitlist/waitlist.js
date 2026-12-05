@@ -1,6 +1,6 @@
 function addWaitlist() {
 
-    const id = new URLSearchParams(window.location.search).get("id");
+    const bookID = new URLSearchParams(window.location.search).get("id");
 
     const title = new URLSearchParams(window.location.search).get("Title");
 
@@ -10,7 +10,7 @@ function addWaitlist() {
 
     document.getElementById("bookTitle").textContent = title;
 
-    docuemnt.getElementById("confirm").onclick() = async () => {
+    document.getElementById("confirm").onclick = async () => {
 
         try{
 
@@ -22,7 +22,7 @@ function addWaitlist() {
 
         );
 
-        if(response.ok()){
+        if(response.ok){
 
             alert("added to waitlist succusess");
 
@@ -41,3 +41,5 @@ function addWaitlist() {
     } 
 
 }
+
+addWaitlist();
