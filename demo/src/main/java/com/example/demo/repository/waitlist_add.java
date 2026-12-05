@@ -14,7 +14,7 @@ public interface waitlist_add extends JpaRepository<w_table, Integer> {
 
 @Modifying 
 @Transactional 
-@Query(value = "inset into reservation" + "(B_ID, M_ID, Date_reserved)" + "values (:bookID, :memberID, CURDATE())", nativeQuery = true)
+@Query(value = "insert into reservation" + "(B_ID, M_ID, Date_reserved)" + "values (:bookID, :memberID, CURDATE())", nativeQuery = true)
 int createReservation (@Param("bookID") int bookID,
                         @Param("memberID") int memberID);
     
