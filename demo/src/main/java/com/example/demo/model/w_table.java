@@ -15,5 +15,6 @@ public class w_table {
     private int B_ID;
     private int M_ID;
     private LocalDate Date_reserved;
+    private int S_ID;
 
 }
