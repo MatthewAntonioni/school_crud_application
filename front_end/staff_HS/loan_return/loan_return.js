@@ -12,6 +12,7 @@ for(let i = 0; i < data.length; i++){
 
     row.insertCell().textContent = data[i][0]
     row.insertCell().textContent= data[i][1]
+     row.insertCell().textContent= data[i][2]
 
     const loanID = data[i][0];
 

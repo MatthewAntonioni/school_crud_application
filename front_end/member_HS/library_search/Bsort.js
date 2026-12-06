@@ -6,6 +6,8 @@ async function loadEntries(){
 
     const table = document.getElementById("B_table");
 
+    const search = document.getElementById("searchInput")
+
    for(let i = 0; i <data.length; i++){
 
     const row = table.insertRow();
@@ -59,3 +61,31 @@ async function count_l(id){
     return await responce.json();
 
 }
+
+async function searchBooks(){
+
+    const search = document.getElementById("searchInput").value;
+
+    const response = await fetch(`https://api.dfg-h.com/api/b_Table/search?search=${encodeURIComponent(search)}`);
+
+    const data = await response.json();
+
+    const table = document.getElementById("B_table");
+
+    table.innerHTML=""; //this will clear out any pervious search result so results dont stack up on each other
+
+    for(let i = 0; i <data.length; i++){
+
+        const row = table.insertRow();
+
+        row.inserCell().textContent = data[i][0];
+         row.inserCell().textContent = data[i][1];
+          row.inserCell().textContent = data[i][2];
+           row.inserCell().textContent = data[i][3];
+
+    }
+
+
+}
+
+document.getElementById("searchbutton").onclick = searchBooks;
