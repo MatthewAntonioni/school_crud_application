@@ -40,4 +40,13 @@ return ResponseEntity.noContent().build();
 
 }
 
+ @GetMapping("/search")
+    public List<Object[]>searchMember(
+
+        @RequestParam("search") String search 
+    ){
+        return repo.searchMember(search);
+
+    } 
+
 }

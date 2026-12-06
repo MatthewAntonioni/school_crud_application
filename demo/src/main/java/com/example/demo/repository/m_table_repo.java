@@ -20,6 +20,9 @@ public interface m_table_repo extends JpaRepository<m_table, Integer>{
     @Query("update m_table m set m.Status = 'revoked' where m.ID = :id")
     int revokeMember(@Param("id") int id);
 
+    @Query("select m.ID, m.Name, m.Date_joined, m.Status from m_table m b where m..Name like concat('%', :search, '%')  ")
+    List<Object[]> searchMember(@Param("search") String search);
+
 }
 
 
