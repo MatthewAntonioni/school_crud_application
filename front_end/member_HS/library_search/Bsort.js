@@ -16,6 +16,7 @@ async function loadEntries(){
     row.insertCell().textContent = data[i][1];
     row.insertCell().textContent = data[i][2];
     row.insertCell().textContent = data[i][3];
+    row.insertCell().textContent = data[i][4];
 
     const button = document.createElement("button");
 
@@ -82,6 +83,7 @@ async function searchBooks(){
          row.insertCell().textContent = data[i][1];
           row.insertCell().textContent = data[i][2];
            row.insertCell().textContent = data[i][3];
+           row.insertCell().textContent = data[i][4];
 
     }
 
