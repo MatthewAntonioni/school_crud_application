@@ -68,7 +68,7 @@ async function searchLoan(){
          row.insertCell().textContent = entry[i][1];
           row.insertCell().textContent = entry[i][2];
           
-const loanID = entry[i][0];
+        const loanID = [i][0];
 
     const button = document.createElement("button");
 
@@ -103,4 +103,4 @@ const loanID = entry[i][0];
 
 }
 
-document.getElementById("searchbutton").onclick = searchBooks;
+document.getElementById("searchbutton").onclick = searchLoan;
