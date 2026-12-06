@@ -55,7 +55,7 @@ async function searchBooks(){
 
     const response = await fetch(`https://api.dfg-h.com/api/M_table/search?search=${encodeURIComponent(search)}`);
 
-    const data = await response.json();
+    const entry = await response.json();
 
     const table = document.getElementById("S_table_M");
 
@@ -69,7 +69,15 @@ async function searchBooks(){
          row.insertCell().textContent = entry[i][1];
           row.insertCell().textContent = entry[i][2];
            row.insertCell().textContent = entry[i][3];
-           row.insertCell().textContent = entry[i][4];
+          
+
+           const button = document.createElement("button");
+
+    button.textContent = "Revoke";
+
+    button.onclick = () => {revokeMember(entry[i][0])};
+
+    row.insertCell().appendChild(button);
 
     }
 
