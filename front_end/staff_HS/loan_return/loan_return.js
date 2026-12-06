@@ -21,7 +21,7 @@ for(let i = 0; i < data.length; i++){
 
     button.onclick = async () =>{
 
-        const response = await fetch(`https://api.dfg-h.com/api/l_table/return?bookID=${loanID}`,{
+        const response = await fetch(`https://api.dfg-h.com/api/l_table/return?loanID=${loanID}`,{
 
             method: "POST"
 
