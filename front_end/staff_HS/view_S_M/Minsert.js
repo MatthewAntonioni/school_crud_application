@@ -61,7 +61,7 @@ async function searchBooks(){
 
     table.innerHTML=""; //this will clear out any pervious search result so results dont stack up on each other
 
-    for(let i = 0; i <data.length; i++){
+    for(let i = 0; i <entry.length; i++){
 
         const row = table.insertRow();
 
