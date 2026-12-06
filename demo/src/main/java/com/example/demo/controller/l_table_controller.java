@@ -44,4 +44,32 @@ public ResponseEntity<Void> createLoan(
     return ResponseEntity.ok().build(); //if works
 }
 
+@GetMapping("/show")
+public List<Object[]> loanShow(){
+
+return repo.findAllNames();
+
 }
+
+@PostMapping("/return")
+public ResponseEntity<Void> returned(
+
+@RequestParam("loanID") int loanID 
+
+){
+
+int changed = repo.returned(loanID);
+
+if(changed == 0){
+
+return ResponseEntity.badRequest().build();
+
+}else{}
+
+return ResponseEntity.ok().build();
+
+}
+
+} 
+
+
