@@ -12,7 +12,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface l_table_count extends JpaRepository<l_table, Integer>{
 
-@Query("Select count(l.B_ID) from l_table l where l.B_ID = :id")
+@Query("Select count(l.B_ID) from l_table l where l.B_ID = :id and l.Date_returned is null")
 long countLoans(@Param("id") int id); //the reaosn where using long and not List<object> is because a count dosent come back as a list of objects but a long
 
 @Modifying 
@@ -20,4 +20,11 @@ long countLoans(@Param("id") int id); //the reaosn where using long and not List
 @Query(value = "Insert into loan" + "(B_ID, M_ID, Date_loaned, Due_date)" + "Values (:bookID, :memberID, CURDATE()," + "date_add(CURDATE(), interval 3 day))", nativeQuery = true)
 int createLoan(@Param("bookID") int bookID, @Param("memberID") int memberID);
 
+@Query("select ID, B_ID from loan")
+List<Object[]> findAllNames();
+
+@Modifying 
+@Transactional 
+@Query("update l_table l set l.Date_returned = current_date where l.ID = :id")
+int returned(@Param("id") int id);
 }

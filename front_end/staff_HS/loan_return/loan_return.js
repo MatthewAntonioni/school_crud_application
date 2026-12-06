@@ -1,0 +1,48 @@
+async function loan_return(){
+
+const response = await fetch("https://api.dfg-h.com/api/l_table/show");
+
+const data = await response.json();
+
+const table = document.getElementById("lrt");
+
+for(let i = 0; i < data.length; i++){
+
+    const row = table.insertRow();
+
+    row.insertCell().textContent[i][0]
+    row.insertCell().textContent[i][1]
+
+    const loanID = data[i][0];
+
+    const button = document.createElement("button");
+
+    button.textContent = "returned";
+
+    button.onclick = async () =>{
+
+        const response = await fetch(`https://api.dfg-h.com/api/l_table/return?bookID=${loanID}`,{
+
+            method: "POST"
+
+        });
+
+        if(response.ok){
+
+            alert("book returned");
+
+        }else{
+
+            alert("book failed to be returned")
+
+        }
+
+    }
+
+     row.insertCell().appendChild(button);
+
+}
+
+}
+
+loan_return();
