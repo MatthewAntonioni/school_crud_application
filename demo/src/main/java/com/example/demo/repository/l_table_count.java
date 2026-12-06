@@ -20,7 +20,12 @@ long countLoans(@Param("id") int id); //the reaosn where using long and not List
 @Query(value = "Insert into loan" + "(B_ID, M_ID, Date_loaned, Due_date)" + "Values (:bookID, :memberID, CURDATE()," + "date_add(CURDATE(), interval 3 day))", nativeQuery = true)
 int createLoan(@Param("bookID") int bookID, @Param("memberID") int memberID);
 
-@Query("select ID, B_ID from l_table where Date_returned is null")
+@Query("select l.ID, b.title, m.name" +
+    "from l_table l"+
+    "join b_table b on l.B_ID = b.ID"+
+    "join m_table m on l.M_ID = m.ID"+
+    "where l.Date_returned is null"
+)
 List<Object[]> findAllNames();
 
 @Modifying 

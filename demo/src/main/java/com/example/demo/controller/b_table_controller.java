@@ -27,4 +27,13 @@ public b_table_controller(b_table_repo repo){
 
     }
 
+    @GetMapping("/search")
+    public List<Object[]>searchBooks(
+
+        @RequestParam("search") String search 
+    ){
+        return repo.searchBooks(search);
+
+    } 
+
 }
