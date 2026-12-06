@@ -32,4 +32,17 @@ List<Object[]> findAllNames();
 @Transactional 
 @Query("update l_table l set l.Date_returned = current_date where l.ID = :id")
 int returned(@Param("id") int id);
+
+ @Query("select l.ID, b.Title, m.Name " +
+    "from l_table l "+
+    "join b_table b on l.B_ID = b.ID "+
+    "join m_table m on l.M_ID = m.ID "+
+    "where l.Date_returned is null and b.Title like concat('%', :search, '%') "
+)
+List<Object[]> searchLoan(@Param("search") String search);
+
+
+
 }
+
+
