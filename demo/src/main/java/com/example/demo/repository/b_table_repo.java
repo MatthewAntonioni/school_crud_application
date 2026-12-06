@@ -13,10 +13,19 @@ import org.springframework.data.repository.query.Param;
 
 public interface b_table_repo extends JpaRepository<b_table, Integer>{
     
-@Query("select b.ID, b.Title, b.Genre, b.Copies from b_table b ")
+@Query(value = "SELECT b.ID, b.Title, b.Genre, b.Copies, a.Name " +
+       "FROM b_table b " +
+       "JOIN book_author ba ON b.ID = ba.B_ID " +
+       "JOIN author a ON ba.A_ID = a.ID",
+       nativeQuery = true)
 List<Object[]> findAllNames();
 
-@Query("select b.ID, b.Title, b.Genre, b.Copies from b_table b where b.Title like concat('%', :search, '%')  ")
+@Query(value = "SELECT b.ID, b.Title, b.Genre, b.Copies, a.Name " +
+       "FROM b_table b " +
+       "JOIN book_author ba ON b.ID = ba.B_ID " +
+       "JOIN author a ON ba.A_ID = a.ID " +
+       "WHERE b.Title LIKE CONCAT('%', :search, '%')",
+       nativeQuery = true)
 List<Object[]> searchBooks(@Param("search") String search);
 
 
