@@ -78,10 +78,10 @@ async function searchBooks(){
 
         const row = table.insertRow();
 
-        row.inserCell().textContent = data[i][0];
-         row.inserCell().textContent = data[i][1];
-          row.inserCell().textContent = data[i][2];
-           row.inserCell().textContent = data[i][3];
+        row.insertCell().textContent = data[i][0];
+         row.insertCell().textContent = data[i][1];
+          row.insertCell().textContent = data[i][2];
+           row.insertCell().textContent = data[i][3];
 
     }
 
