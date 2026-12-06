@@ -10,8 +10,8 @@ for(let i = 0; i < data.length; i++){
 
     const row = table.insertRow();
 
-    row.insertCell().textContent[i][0]
-    row.insertCell().textContent[i][1]
+    row.insertCell().textContent = data[i][0]
+    row.insertCell().textContent= data[i][1]
 
     const loanID = data[i][0];
 
