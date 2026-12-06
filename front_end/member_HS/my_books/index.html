@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My books</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        .late {
+            color: #b00;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #b00;
+        }
+
+        .ok {
+            color: #070;
+        }
+    </style>
+</head>
+<body>
+
+<h1>my books</h1>
+
+<p><a href="../index.html">Back to member home</a></p>
+
+<p id="message"></p>
+
+<p>Books are 3 days. You can return a book early any time at the front desk.
+    Late books are $0.25 a day.</p>
+
+<!-- books I have right now -->
+<h2>books I have</h2>
+<table id="out">
+    <thead>
+    <tr>
+        <th>Book</th>
+        <th>Loaned</th>
+        <th>Due</th>
+        <th>Days left</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<p id="outEmpty" hidden>You don't have any books right now.</p>
+
+<!-- my waitlist -->
+<h2>my waitlist</h2>
+<table id="reservations">
+    <thead>
+    <tr>
+        <th>Book</th>
+        <th>Joined on</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<p id="resEmpty" hidden>You're not waiting for any books.</p>
+
+<!-- books I already gave back -->
+<h2>returned books</h2>
+<table id="past">
+    <thead>
+    <tr>
+        <th>Book</th>
+        <th>Loaned</th>
+        <th>Due</th>
+        <th>Returned</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+<p id="pastEmpty" hidden>Nothing returned yet.</p>
+
+<script src="mybooks.js"></script>
+
+</body>

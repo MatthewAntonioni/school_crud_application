@@ -38,7 +38,7 @@ public class AuthController {
     public ResponseEntity<?> memberLogin(@RequestBody MemberLogin in) {
         List<Map<String, Object>> rows = jdbc.queryForList(
                 "select lpad(ID, 7, '0') as id, Name as name from member "
-                        + "where ID = ? and Password = ? and Status = 'active'",
+                        + "where ID = ? and Password = sha2(?, 256) and Status = 'active'",
                 in.id(), in.password());
         if (rows.isEmpty()) {
             return ResponseEntity.status(401).body(Map.of("error", "Wrong member ID or password"));
@@ -52,7 +52,7 @@ public class AuthController {
     public ResponseEntity<?> staffLogin(@RequestBody StaffLogin in) {
         List<Map<String, Object>> rows = jdbc.queryForList(
                 "select ID as id, Name as name, Position as position from staff "
-                        + "where Email = ? and Password = ?",
+                        + "where Email = ? and Password = sha2(?, 256)",
                 in.email(), in.password());
         if (rows.isEmpty()) {
             return ResponseEntity.status(401).body(Map.of("error", "Wrong email or password"));
@@ -68,7 +68,7 @@ public class AuthController {
         if (in.name() == null || in.name().isBlank() || in.password() == null || in.password().isBlank()) {
             return ResponseEntity.badRequest().body(Map.of("error", "Enter your name and a password"));
         }
-        jdbc.update("insert into member (Name, Password) values (?, ?)",
+        jdbc.update("insert into member (Name, Password) values (?, sha2(?, 256))",
                 in.name().trim(), in.password());
         // the new member's ID = the biggest ID (the row we just added)
         String id = jdbc.queryForObject("select lpad(max(ID), 7, '0') from member", String.class);
