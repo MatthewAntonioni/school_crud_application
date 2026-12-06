@@ -48,3 +48,32 @@ if (response.ok){
 }
 
 }
+
+async function searchBooks(){
+
+    const search = document.getElementById("searchInput").value;
+
+    const response = await fetch(`https://api.dfg-h.com/api/M_table/search?search=${encodeURIComponent(search)}`);
+
+    const data = await response.json();
+
+    const table = document.getElementById("S_table_M");
+
+    table.innerHTML=""; //this will clear out any pervious search result so results dont stack up on each other
+
+    for(let i = 0; i <data.length; i++){
+
+        const row = table.insertRow();
+
+        row.insertCell().textContent = entry[i][0];
+         row.insertCell().textContent = entry[i][1];
+          row.insertCell().textContent = entry[i][2];
+           row.insertCell().textContent = entry[i][3];
+           row.insertCell().textContent = entry[i][4];
+
+    }
+
+
+}
+
+document.getElementById("searchbutton").onclick = searchBooks;
