@@ -70,6 +70,15 @@ return ResponseEntity.ok().build();
 
 }
 
+@GetMapping("/search")
+    public List<Object[]>searchLoan(
+
+        @RequestParam("search") String search 
+    ){
+        return repo.searchLoan(search);
+
+    } 
+
 } 
 
 
