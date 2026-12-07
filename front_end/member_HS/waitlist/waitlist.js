@@ -43,6 +43,12 @@ function addWaitlist() {
 
     } 
 
+    document.getElementById("cancel").onclick = async () =>{
+
+window.location.href = "../library_search/index.html";
+
+};
+
 }
 
 addWaitlist();
