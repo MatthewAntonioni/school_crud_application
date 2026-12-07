@@ -25,16 +25,19 @@ function addWaitlist() {
         if(response.ok){
 
             alert("added to waitlist succusess");
+            window.location.href = "../library_search/index.html";
 
         }else{
 
             alert("failed to add to waitlist");
+            window.location.href = "../library_search/index.html";
 
         }
 
         }  catch(error){
 
             alert("failed to connect to server");
+            window.location.href = "../library_search/index.html";
 
         }
 
