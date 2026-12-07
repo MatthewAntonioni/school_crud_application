@@ -29,16 +29,19 @@ function getLoan(){
             if(response.ok){
 
                 alert("Loan created successfully!");
+                window.location.href = "../library_search/index.html";
 
         }else{
 
               alert("Your loan has been rejected.");
+              window.location.href = "../library_search/index.html";
 
         }
 
     }catch(error){
 
         alert("cannot connect to server");
+        window.location.href = "../library_search/index.html";
 
     }
 
