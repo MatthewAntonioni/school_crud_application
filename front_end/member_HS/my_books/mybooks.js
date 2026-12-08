@@ -40,7 +40,7 @@ async function loadLoans() {
         // days left, or how late it is in red
         const left = row.insertCell();
         if (l.daysLeft < 0) {
-            left.textContent = (-l.daysLeft) + " days late ($" + (-l.daysLeft * 0.25).toFixed(2) + ")";
+            left.textContent = (-l.daysLeft) + " days late";
             left.className = "late";
         } else if (l.daysLeft == 0) {
             left.textContent = "due today";
